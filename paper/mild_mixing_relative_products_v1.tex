@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Weak Mixing Forces Mild Mixing in Every Relatively Independent Product of Mildly Mixing Systems},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Weak mixing forces mild mixing in relatively independent products]{Weak Mixing Forces Mild Mixing in Every Relatively Independent Product of Mildly Mixing Systems}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37A25; Secondary 37A30, 37A05}
+\keywords{mild mixing, weak mixing, rigid functions, relatively independent product, relative weak mixing, eigenfunctions}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25774309}{December 30, 2026, 02:08 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JBKKS.ZVBBC}{mathpreprints.org/JBKKS.ZVBBC}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+A square-integrable function on an invertible probability-preserving system is called rigid if it returns to itself in mean square along some sequence of positive integer times tending to infinity. The system is mildly mixing if only the constants are rigid. We prove that in a relatively independent product of a nonempty finite or countable family of mildly mixing systems over a common factor, every rigid function lies in the closed span of the eigenfunctions. Thus such a product is mildly mixing if and only if it is weakly mixing, although weak mixing does not imply mild mixing in general. The spectral conclusion holds more generally along any fixed sequence of positive integer times tending to infinity along which each individual system has only constant rigid functions. We also prove that a mildly mixing system is relatively weakly mixing over a factor if and only if its relatively independent product with an arbitrary extension of that factor has, along every sequence of positive integer times tending to infinity, exactly the rigid functions pulled back from that extension. The proof bounds the dimension of a space of returning Hilbert--Schmidt kernels by the rank of their common domain projection.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JBKKS.ZVBBC}{mathpreprints.org/JBKKS.ZVBBC} and \href{https://github.com/david44hello/paper_mild_mixing_relative_products/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-30, 02:08 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25774309}{doi:10.5281/zenodo.25774309} (latest \href{https://doi.org/10.5281/zenodo.25774308}{25774308}) \textperiodcentered{} \href{https://github.com/david44hello/paper_mild_mixing_relative_products/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_mild_mixing_relative_products/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+Mild mixing was introduced by Furstenberg and Weiss \cite{FW}. It lies strictly between strong mixing and weak mixing. They characterized it by Cartesian products: an ergodic system is mildly mixing exactly when its product with every conservative ergodic measure-preserving system on a standard $\sigma$-finite space, of finite or infinite measure, is ergodic (see Glasner \cite[Definition 10.1 and Theorem 10.2]{G}). Here we ask what remains of mild mixing in a product whose coordinates share a common factor.
+
+All systems are invertible measure-preserving transformations on standard probability spaces. For a system $(X,\mu,T)$ write $U_T f=f\circ T$ on complex $L^2(\mu)$. All sequences of times $(n_j)$ consist of positive integers and tend to infinity. Call $f$ \emph{rigid} along $(n_j)$ if $\|U_T^{n_j}f-f\|_2\to0$. These $f$ form a closed subspace, the \emph{rigid subspace} along $(n_j)$. We call $f$ a \emph{rigid vector} if it is rigid along some such sequence. A system is \emph{mildly mixing} if only constants are rigid vectors. This agrees with the formulation by absence of nontrivial rigid factors: a nonconstant rigid function generates a nontrivial rigid factor, by taking its translates and bounded continuous functions of finite lists of them.
+
+An \emph{eigenfunction} is a nonzero $f\in L^2(\mu)$ with $U_Tf=\lambda f$ for a scalar $\lambda$ of modulus one. A vector has \emph{pure point spectrum} if it belongs to the closed span of eigenfunctions. The system is \emph{weakly mixing} if its only eigenfunctions are constants; in particular it is then ergodic. Every eigenfunction is a rigid vector, since the powers of $\lambda$ return to $1$. So mild mixing implies weak mixing. The converse fails in general, because there are rigid weakly mixing systems \cite[Section 10]{G}.
+
+An \emph{extension} $X\to B$ is a measure-preserving equivariant map onto another system $(B,\nu,S)$, which is then a \emph{factor} of $X$. Let $X_i\to B$ be extensions of one common factor, with conditional laws $\mu_{i,b}$ for $b\in B$. In their \emph{relatively independent product} over $B$, one draws a common base point $b$ with law $\nu$ and then samples the coordinates independently from the laws $\mu_{i,b}$. The transformation acts on each coordinate. For two extensions $X$ and $Y$ of $B$ this product is written $X\times_BY$. When $B$ is a point it is the Cartesian product.
+
+Sharing the base can introduce nonconstant rigid vectors even when the product is ergodic and the individual transformations are Bernoulli. Section~\ref{sec:scope} gives an example. We determine the spectral restriction on such vectors.
+
+\begin{theorem}\label{thm:main}
+In a relatively independent product of a nonempty finite or countable family of mildly mixing systems over a common factor, every rigid vector belongs to the closed span of eigenfunctions. In particular the product is mildly mixing exactly when it is weakly mixing.
+\end{theorem}
+
+Both mixing properties in the last sentence concern the whole product. Only the rigid vectors are asserted to have pure point spectrum, and nothing is claimed about the spectral type of other vectors. Proposition~\ref{prop:rigid-products} proves more. It works along one fixed sequence $(n_j)$, and it needs only that each individual system has no nonconstant rigid vectors along that same sequence.
+
+An extension $X\to B$ of an ergodic system is \emph{relatively weakly mixing} if its relatively independent square $X\times_B X$ is ergodic. We have the following characterization, in which the second system is unrestricted and need not even be ergodic.
+\begin{theorem}\label{thm:other}
+Let $X$ be mildly mixing, with factor $B$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:rwm} $X\to B$ is relatively weakly mixing.
+\item\label{it:pull} For every extension $Y\to B$ and every sequence $(n_j)$ of positive integers tending to infinity, the rigid subspace along $(n_j)$ on $X\times_B Y$ is exactly the pullback of the rigid subspace along $(n_j)$ on $Y$, that is, the set of functions $(x,y)\mapsto g(y)$ with $g$ in that subspace.
+\item\label{it:square} $X\times_B X$ is mildly mixing.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Idea of the proof}
+Let $f$ be a nonzero rigid vector on $X_1\times_B X_2$. Fix one sequence witnessing the rigidity of $f$. Throughout this sketch every rigidity assertion is along that same sequence. The norm of $f$ on the fiber over $b$ is a rigid function of $b$ and hence constant, and we normalize it to one. Over each base point $b$ we read $f$ as the kernel of an operator $F_b$ from $L^2(\mu_{2,b})$ to $L^2(\mu_{1,b})$. The positive operators $F_bF_b^*$ then give a rigid kernel on the relative square $X_1\times_BX_1$, because the motion of the second coordinate cancels. Their eigenvalues are rigid functions on the base and hence constant. Cutting the spectrum at a small level therefore gives a field $P$ of orthogonal projections of one finite rank $d$, and its kernel is again rigid.
+
+The main point is to convert the approximate return of $P$ along a sequence into exact invariance. Consider all rigid kernels $K$ on the relative square with $KP=K$. For two of them, $K$ and $L$, compare the rows $K(x,\cdot)$ and $L(x,\cdot)$ at the same point $x$. Their inner product is a rigid function of $x$ on the original system $X_1$, so it is constant. Orthonormal kernels thus have orthonormal rows at almost every single point. Up to conjugation these rows lie in the range of $P$, which has dimension $d$. So the space of these kernels has dimension at most $d$ (Lemma~\ref{lem:domain}). After one sufficiently close return, at a time $h$, the span of the ranges of these kernels is carried exactly onto itself, and the sum of its first $h$ translates is an invariant field of subspaces of bounded dimension that contains the range of $P$ (Lemma~\ref{lem:projection}).
+
+Applying this in each coordinate, we approximate $f$ by rigid vectors that lie in invariant fields of finite-dimensional subspaces. In such a field of dimension $D$ the rigid vectors form a space of dimension at most $D$ over the scalars. It is invariant under the unitary $U_T$, so it is spanned by eigenfunctions. This gives Theorem~\ref{thm:main}. If $X\to B$ is relatively weakly mixing, the only invariant fields of this kind on $X$ consist of functions of the base point. Then $F_b$ has its range in the constants, and $f$ depends on the second coordinate alone. This gives Theorem~\ref{thm:other}.
+
+Apart from standard facts the argument is self-contained. In particular it does not use the product theorem of Furstenberg and Weiss.
+
+\section{Returning projections on the relative square}
+Fix $X=(X,\mu,T)$ with factor $(B,\nu,S)$, write $b=b(x)$ for the image of $x$ in $B$, and disintegrate $\mu=\int\mu_b\,d\nu(b)$. Fix a sequence $(n_j)$ for which all rigid vectors on $X$ are constant. Throughout this section rigid means along this fixed sequence. The same constancy holds on $B$, and for rigid $L^1$ functions, that is, those with $\|U_T^{n_j}c-c\|_1\to0$, by truncation. For complex functions one can truncate the real and imaginary parts separately.
+
+Put $H_b=L^2(\mu_b)$. A kernel $K$ on $X\times_B X$ represents the field of operators
+\[
+ (K_b u)(x)=\int K(x,y)u(y)\,d\mu_b(y),\qquad
+ \|K\|_2^2=\int\|K_b\|_{\rm HS}^2\,d\nu(b),
+\]
+where $\|\cdot\|_{\rm HS}$ is the Hilbert--Schmidt norm. We consider square-integrable kernels, so these are Hilbert--Schmidt operators almost everywhere. Write $K^{[m]}(x,y)=K(T^m x,T^m y)$. This acts on the field by transporting $K_{S^m b}$ to $H_b$ via unitary conjugation. All fields below are measurable, as can be seen by using countable orthonormal frames obtained by Gram--Schmidt on a countable generating algebra, padding by zero when needed.
+
+For any rigid kernel the fiber Hilbert--Schmidt norm is a constant, by the reverse triangle inequality and rigidity on $B$. Thus rigid kernels are closed under fiberwise composition: telescope the difference of products using these uniform norm bounds. They are also closed under adjoints, linear combinations and fixed translates. Their ordered singular values are constant almost everywhere, since each changes by at most the operator norm of a perturbation. In particular the rank of a rigid field of projections is a finite constant.
+
+A \emph{finite-rank module} over $B$ means the space of square-integrable sections of a measurable field of subspaces of uniformly bounded dimension in $H_b$. \emph{Invariance} means that the fiber pullbacks transport these subspaces onto one another.
+
+\begin{lemma}\label{lem:domain}
+Let $P$ be a rigid field of orthogonal projections of rank $d$. The complex vector space
+\[
+ \mathcal J(P)=\{K:K\text{ is a rigid kernel and }KP=K\}
+\]
+has dimension at most $d$.
+\end{lemma}
+\begin{proof}
+For rigid kernels $K,L$ form the $L^1(\mu)$ function
+\[
+ c_{K,L}(x)=\int K(x,y)\overline{L(x,y)}\,d\mu_{b(x)}(y).
+\]
+It has $L^1$ norm at most $\|K\|_2\|L\|_2$. Simultaneously translating the kernels translates this function, so the same inequality applied to differences proves rigidity in $L^1$. Hence $c_{K,L}$ is almost surely constant, equal to the scalar inner product of the two kernels. For any finite orthonormal list in $\mathcal J(P)$, its rows $K(x,\cdot)$ at almost every $x$ are therefore orthonormal in $H_{b(x)}$, and so are their conjugates. Since $KP=K$ and $P$ is self-adjoint,
+\[
+ \overline{K(x,y)}=\int P(y,z)\,\overline{K(x,z)}\,d\mu_{b(x)}(z).
+\]
+Thus the conjugates of the rows belong to the range of $P_{b(x)}$, and the list has length at most $d$.
+\end{proof}
+
+\begin{lemma}\label{lem:projection}
+The range of any rigid field $P$ of finite-rank orthogonal projections is contained in an invariant finite-rank module over $B$.
+\end{lemma}
+\begin{proof}
+Let $d$ be the rank of $P$. We may assume $d>0$. Let $Q_b$ be the span of the ranges of $K_b$ for a basis of $\mathcal J(P)$. By Lemma~\ref{lem:domain} there are at most $d$ basis kernels, and each has rank at most $d$ on almost every fiber since $KP=K$. So this is a measurable field of dimension at most $d^2$, and it contains the range of $P_b$ since $P$ itself belongs to $\mathcal J(P)$.
+
+Take one time $h=n_j$ so large that $\|P^{[h]}-P\|_2<1$. This $h$ may depend on $P$, and we do not pass to a subsequence. The difference $P^{[h]}-P$ is a rigid kernel, so its fiber norm $\|P_b^{[h]}-P_b\|_{\rm HS}$ is constant almost everywhere. Since $\nu$ is a probability measure, the constant equals the integrated norm $\|P^{[h]}-P\|_2$, which is less than one. Thus $P_b^{[h]}P_b$ maps the range of $P_b$ onto the range of $P_b^{[h]}$: the restriction is injective, because $P_bv=v$ and $P_b^{[h]}v=0$ give $\|v\|=\|(P_b-P_b^{[h]})v\|<\|v\|$ unless $v=0$, and both ranks are $d$.
+
+For each basis kernel $K$, the kernel $K^{[h]}P$ belongs to $\mathcal J(P)$. It has the same fiberwise range as $K^{[h]}$, since $K^{[h]}P^{[h]}=K^{[h]}$. It follows that the pullback of $Q_{S^h b}$ lies in $Q_b$. Integrating the dimensions gives equality almost everywhere. Summing the first $h$ successive translates of this field now gives the desired invariant finite-rank module.
+\end{proof}
+
+\section{Relatively independent products}\label{sec:rigid-products}
+
+Let $(X_i,\mu_i,T_i)$ be a finite or countable nonempty family of invertible probability systems on standard spaces over a common factor $(B,\nu,S)$. Write $\mu_{i,b}$ for the conditional laws. Let $(X,\mu,T)$ be the relatively independent product, with conditional laws $\mu_b=\bigotimes_i\mu_{i,b}$ and the coordinatewise action. Fix a sequence $(n_j)$ of positive integers tending to infinity along which every rigid vector in each $L^2(\mu_i)$ is constant. In this section rigidity always refers to this same sequence. Let $\mathcal K_i$ denote the closed span of the invariant finite-rank modules over $B$ in $L^2(\mu_i)$. The tensor product over $B$ of finitely many finite-rank modules is the finite-rank module whose subspace over $b$ is the tensor product of their subspaces over $b$.
+
+\begin{proposition}\label{prop:rigid-products}
+Every vector in $L^2(\mu)$ that is rigid along $(n_j)$ belongs to the closed span of finite-dimensional $U_T$-invariant vector spaces over the scalars. More precisely it is an $L^2$ limit of rigid vectors in such spaces, each lying in a finite tensor product over $B$ of invariant finite-rank modules of the individual systems, with constants in the remaining coordinates. In particular it has pure point spectrum.
+\end{proposition}
+
+\begin{proof}
+First suppose there are $r$ systems. The assertion for $r=1$ is immediate. Write $H_{i,b}=L^2(\mu_{i,b})$ and identify $L^2(\mu_b)$ with $\bigotimes_{i=1}^r H_{i,b}$. For a rigid $f\in L^2(\mu)$ let $f_b$ be its restriction to the fiber over $b$. The function $b\mapsto\|f_b\|_2$ is rigid on the base, by the reverse triangle inequality and equivariance of disintegration. It is therefore constant, as is every rigid $L^2$ function on $B$ by pullback to any one $X_i$. Normalize this constant to one, omitting the zero case.
+
+For each $i$, regard $f_b$ as an integral kernel from the product of all the other coordinates to coordinate $i$. Thus
+\[
+ F_{i,b}u(x_i)=
+ \int f_b(x_i,x_{-i})u(x_{-i})\,d\mu_{-i,b}(x_{-i}),
+ \qquad \mu_{-i,b}=\bigotimes_{\ell\ne i}\mu_{\ell,b}.
+\]
+Its Hilbert--Schmidt norm is one. The positive operators $A_{i,b}=F_{i,b}F_{i,b}^*$ have trace one and give a rigid kernel on the relative square of $X_i$ over $B$. Indeed transport of the tensor transports $F_{i,b}$ on both sides by the coordinate unitaries, so the unitary on the other coordinates cancels in $A_{i,b}$. For two such kernels $F,F'$ of Hilbert--Schmidt norm one,
+\[
+ \|FF^*-F'F'^*\|_{\mathrm{HS}}\le 2\|F-F'\|_{\mathrm{HS}}.
+\]
+The fields are measurable, for instance by taking matrix entries in measurable orthonormal frames.
+
+The ordered eigenvalues of $A_{i,b}$, padded by zeros, are constant almost everywhere. Each is a bounded rigid base function by the operator norm perturbation bound. For $\delta>0$ outside these countably many eigenvalues let $P_{i,b}^\delta$ be the spectral projection of $A_{i,b}$ on $(\delta,\infty)$. This field is rigid on the relative square and has rank at most $1/\delta$. Indeed the common spectrum has a gap at $\delta$, so the projection is a continuous function of the operator there. Under the returning transports the differences tend to zero in operator norm in measure, by polynomial approximation. The rank bound and the uniform operator norm bound then give convergence in integrated squared Hilbert--Schmidt norm. By Lemma~\ref{lem:projection}, the range of $P_i^\delta$ is contained in an invariant finite-rank module $M_i^\delta$ over $B$.
+
+Take a sequence of common admissible $\delta$ decreasing to zero. Define
+\[
+ f_b^\delta=\left(\bigotimes_{i=1}^r P_{i,b}^\delta\right)f_b .
+\]
+These vectors converge to $f$ in $L^2(\mu)$. Indeed the squared loss in just coordinate $i$ is $\|(I-P_{i,b}^\delta)F_{i,b}\|_{\mathrm{HS}}^2 =\operatorname{tr}((I-P_{i,b}^\delta)A_{i,b})$, which tends to zero and is at most one. Use the sum of these losses for the commuting coordinate projections. Each $f^\delta$ is rigid: telescope the difference of the transported tensor projections, bounding its operator norm by the sum of the individual Hilbert--Schmidt differences, and use $\|f_b\|_2=1$ and rigidity of $f$. This argument requires rigidity only of the chosen cutoffs, irrespective of the larger modules.
+
+The vector $f^\delta$ belongs to the invariant finite-rank module $\bigotimes_{B,i} M_i^\delta$. In any such module of rank bounded by $D$, the space of rigid vectors is invariant and has scalar dimension at most $D$. To see this, every rigid vector has constant fiber norm by the base argument above. By polarization any finite orthonormal list of rigid vectors is orthonormal on almost every fiber, giving the dimension bound. This finishes the finite case.
+
+For countably many systems take the conditional expectations of $f$ onto the first $r$ coordinates, including $B$. They are rigid since the projections commute with the action. They converge in $L^2$ to $f$ by density of cylinder functions. Apply the finite case to each and lift back, taking constants on the unused coordinates. The pure point subspace is closed, which proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:rigid-products}
+For a nonempty finite or countable family of mildly mixing systems over one common factor, the relatively independent product is mildly mixing if and only if it is ergodic and has no nonconstant eigenfunctions, equivalently if and only if it is weakly mixing. In particular, if all the extensions are relatively weakly mixing over the base, the product is mildly mixing.
+\end{corollary}
+
+\begin{proof}
+Weak mixing rules out nonconstant rigid vectors by Proposition~\ref{prop:rigid-products}, applied to each possible sequence. Conversely a nonconstant eigenfunction is rigid along a sequence of positive powers tending to infinity, by recurrence of its eigenvalue on the circle. For the last assertion, relative weak mixing gives $\mathcal K_i=L^2(B)$ for every $i$. Indeed the orthogonal projection onto a nonzero invariant finite-rank module has an invariant kernel on the relative square. By ergodicity this kernel is constant, so the range of the projection lies in the constants on almost every fiber. In particular there is no nonzero invariant finite-rank module orthogonal to the base. By the second sentence of Proposition~\ref{prop:rigid-products}, every rigid vector of the product is then an $L^2$ limit of functions of the base point. So it comes from the base, where it is constant.
+\end{proof}
+
+This proves Theorem~\ref{thm:main}. Its first sentence is Proposition~\ref{prop:rigid-products}, applied to a sequence along which the given vector is rigid, and its second sentence is Corollary~\ref{cor:rigid-products}.
+
+\section{An arbitrary second extension}
+\begin{proof}[Proof of Theorem~\ref{thm:other}]
+Assume \ref{it:rwm}. Take any $Y\to B$ as in \ref{it:pull}, with no mixing assumption on $Y$, and let $f$ be rigid on $X\times_B Y$ along the given sequence. Its fiber norm is constant since the base is mildly mixing. With $X$ in the first position form the operator $F_b$ from the second space to the first as in Proposition~\ref{prop:rigid-products}. The proof there shows that $F_b F_b^*$ gives a rigid kernel on $X\times_B X$ and its positive spectral cutoffs lie in invariant finite-rank modules. This part of the proof uses only that the rigid vectors on $X$ and $B$ along the sequence are constant, and it needs nothing of this kind for $Y$. All these modules on $X$ consist of base functions by relative weak mixing, as in the proof of Corollary~\ref{cor:rigid-products}. Letting the cutoff tend to zero, we see that the range of $F_bF_b^*$ lies in the constants on almost every fiber. The ranges of $F_b$ and $F_bF_b^*$ have the same closure, so the range of $F_b$ lies in the constants as well. Thus $f$ is a function of the second coordinate alone. The pullback from $Y$ is an isometric intertwiner, proving the equality in \ref{it:pull}.
+
+Taking $Y=X$ in \ref{it:pull} gives \ref{it:square}. Finally \ref{it:square} implies \ref{it:rwm}, since mild mixing implies ergodicity: every invariant vector is rigid.
+\end{proof}
+
+\section{Scope of the conclusions}\label{sec:scope}
+\paragraph{Ergodicity is not enough.} In the last sentence of Theorem~\ref{thm:main}, weak mixing of the product cannot be replaced by ergodicity. For a relative square $X\times_BX$ ergodicity does suffice, by Theorem~\ref{thm:other}, but for two different extensions it does not. Take the two-sided independent Haar circle shift $(B,\nu,S)$, whose points are sequences $b=(b_n)_{n\in\mathbb Z}$ in the circle $\mathbb R/\mathbb Z$, and define on the product with another Haar circle
+\[
+ T_c(b,u)=(Sb,u+b_0+c).
+\]
+Each $T_c$ is Bernoulli. Indeed the path $u_0=u$, $u_{n+1}=u_n+b_n+c$ for $n\in\mathbb Z$ has independent Haar coordinates: on every finite interval one starts with a Haar coordinate independent of the increments and the successive additions give independent Haar coordinates. The path recovers the increments and $u$. In the relative product of $T_0$ and $T_\alpha$ over $B$ with fiber variables $u,v$, the coordinate $v-u$ is independent of $(b,u)$ and rotates by $\alpha$. For irrational $\alpha$ this gives an ergodic product of a Bernoulli shift and a circle rotation, with nonconstant rigid eigenfunctions.
+
+\paragraph{Conditional independence is needed.} The product law over the common factor is important. Even two Bernoulli shifts admit joinings having an arbitrary standard probability system $(Z,\rho,R)$ as a factor. Choose a Borel injection $a$ from a standard Borel model of $Z$ into the circle, and take a two-sided independent Haar sequence $(x_n)$ independent of $z\sim\rho$. Set $y_n=x_n+a(R^n z)$. The joint law is shift invariant and each marginal is a Bernoulli shift. The difference at time zero recovers $z$ measurably, as required. The joining is generated by $(x_n)$ and $z$, which are independent, so it is isomorphic to the product of a Bernoulli shift with $Z$. If $Z$ is nontrivial, rigid and weakly mixing, this joining of two mildly mixing systems is weakly mixing but not mildly mixing. So the conclusion of Theorem~\ref{thm:main} fails for general joinings.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{FW} H. Furstenberg and B. Weiss, The finite multipliers of infinite ergodic transformations, in \emph{The Structure of Attractors in Dynamical Systems}, Lecture Notes in Mathematics 668, Springer, Berlin, 1978, pp.~127--132. \href{https://doi.org/10.1007/BFb0101785}{doi:10.1007/BFb0101785}
+\bibitem{G} E. Glasner, Classifying dynamical systems by their recurrence properties, \emph{Topological Methods in Nonlinear Analysis} 24 (2004), 21--40. Section and theorem numbers are those of the \href{https://www.math.tau.ac.il/~glasner/papers/class.pdf}{author's version} on the web. \href{https://doi.org/10.12775/TMNA.2004.018}{doi:10.12775/TMNA.2004.018}
+\end{thebibliography}
+\end{document}
