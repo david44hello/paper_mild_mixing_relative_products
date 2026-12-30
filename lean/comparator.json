@@ -1,0 +1,32 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "RigidProducts.theorem1",
+    "RigidProducts.theorem2",
+    "RigidProducts.domain_dimension",
+    "RigidProducts.ProjectionFrame.returning_projection",
+    "RigidProducts.proposition5",
+    "RigidProducts.corollary6",
+    "RigidProducts.Skew.counterexample",
+    "RigidProducts.Joining.exists_joining",
+    "RigidProducts.exists_view",
+    "RigidProducts.TrivialAt.l1_eq_const",
+    "RigidProducts.onto_close",
+    "RigidProducts.theorem2_idExtension",
+    "RigidProducts.Product.mild_idExtension",
+    "RigidProducts.mild_iff_no_rigid_factor",
+    "RigidProducts.Factor.exists_disintegration",
+    "RigidProducts.Extension.exists_pair",
+    "RigidProducts.Product.exists_product",
+    "RigidProducts.ergodicL2_iff",
+    "RigidProducts.ergodic_not_mild"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
